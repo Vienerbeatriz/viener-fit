@@ -1,0 +1,18 @@
+{
+  "name": "VIENER FIT",
+  "short_name": "VIENER FIT",
+  "description": "Sua rotina de férias, treinos e hábitos com equilíbrio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f4ee",
+  "theme_color": "#6f503d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

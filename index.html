@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6f503d"><meta name="description" content="VIENER FIT — rotina, treinos e hábitos com equilíbrio.">
+<title>VIENER FIT</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+</head><body><div class="app">
+<header><a class="brand" href="#"><b>V</b><span><strong>VIENER FIT</strong><small>DESENVOLVIDO POR VIENER</small></span></a><button id="install" hidden>＋ Instalar</button></header>
+<section class="hero"><div><small id="today"></small><h1>Um dia de cada vez<span>.</span></h1><p>Cuide de você, mantenha seus hábitos e respeite seu descanso.</p></div><div class="monogram">VF</div></section>
+<nav><button class="active" data-tab="inicio">Início</button><button data-tab="treinos">Treinos</button><button data-tab="habitos">Hábitos</button><button data-tab="rotina">Rotina</button></nav>
+<section class="view active" id="inicio"><div class="heading"><div><small>PAINEL DE HOJE</small><h2>Olá! 💛</h2></div><span id="date"></span></div>
+<div class="stats"><article><b id="habitCount">0/7</b><small>hábitos feitos</small></article><article><b id="workoutCount">0</b><small>atividades registradas</small></article></div>
+<article class="card"><small>SUGESTÃO DO DIA</small><h3 id="suggestion">Confira sua programação</h3><p id="suggestionText"></p><button class="primary" data-open="treinos">Ver programação →</button></article>
+<div class="heading"><div><small>SEU DIA</small><h2>Pequenos passos</h2></div><button class="link" data-open="habitos">Ver todos</button></div><div id="homeHabits" class="home-habits"></div>
+<blockquote>Consistência não é fazer tudo perfeitamente. É voltar com gentileza, sempre que precisar.</blockquote></section>
+<section class="view" id="treinos"><div class="heading"><div><small>MOVIMENTO COM EQUILÍBRIO</small><h2>Treinos</h2></div></div>
+<div class="notice"><b>Segurança:</b> como você está retomando, comece leve e aumente aos poucos. Não faça treino intenso todos os dias. Pare se sentir dor, tontura ou mal-estar. Para Muay Thai em casa, priorize técnica controlada, espaço livre e equipamento adequado.</div>
+<div id="week" class="week"></div>
+<div class="card exercise-card"><small>FORTALECIMENTO LEVE • QUINTA-FEIRA</small><h3>Série inicial em casa</h3>
+<p class="muted">Faça somente se estiver recuperada do Muay Thai. Descanse entre as séries e mantenha os movimentos confortáveis.</p>
+<ul>
+<li><b>Agachamento:</b> 2 séries de 8 a 10 repetições</li>
+<li><b>Flexão na parede ou com joelhos apoiados:</b> 2 séries de 5 a 6 repetições</li>
+<li><b>Prancha:</b> 2 séries de 10 a 15 segundos</li>
+<li><b>Bird dog:</b> 2 séries de 6 a 8 por lado</li>
+</ul>
+<p class="muted">Não é necessário repetir essa série todos os dias. Os músculos precisam de recuperação; se houver dor, tontura ou mal-estar, pare e descanse.</p>
+</div>
+<div class="heading"><div><small>REGISTRO</small><h2>O que você fez?</h2></div></div>
+<div class="card form"><label>Atividade<select id="activity"><option>Muay Thai — técnica leve</option><option>Fortalecimento geral leve</option><option>Mobilidade / alongamento</option><option>Caminhada leve</option><option>Descanso</option></select></label><label>Observação (opcional)<input id="note" maxlength="120" placeholder="Como você se sentiu?"></label><button class="primary" id="save">Registrar atividade</button><p id="feedback" class="feedback"></p></div>
+<div class="heading"><div><small>HISTÓRICO</small><h2>Últimos registros</h2></div></div><div id="history"></div></section>
+<section class="view" id="habitos"><div class="heading"><div><small>CONSTÂNCIA SEM COBRANÇA</small><h2>Meus hábitos</h2></div></div><p class="muted">Marque o que fizer sentido hoje. Descanso e flexibilidade também fazem parte de uma rotina saudável.</p>
+<div class="card progress"><div><span>Progresso de hoje</span><b id="percent">0%</b></div><div class="track"><i id="bar"></i></div></div><div id="habitList" class="habit-list"></div><button class="secondary" id="reset">Desmarcar hábitos de hoje</button></section>
+<section class="view" id="rotina"><div class="heading"><div><small>SEU PLANEJAMENTO</small><h2>Rotina diária</h2></div></div><p class="muted">Uma sugestão flexível para as férias. Ajuste os horários conforme seus compromissos e energia.</p><div id="timeline"></div>
+<div class="card"><small>LEMBRETE DE DESCANSO</small><h3>Seu sono importa.</h3><p class="muted">Adolescentes geralmente precisam de 8 a 10 horas de sono por noite. Se acordar às 7h, tente antecipar a hora de dormir gradualmente.</p></div></section>
+<footer><b>VIENER FIT</b><span>feito para evoluir com equilíbrio ♡</span></footer></div><script src="app.js"></script></body></html>
