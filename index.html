@@ -1,35 +1,169 @@
 <!doctype html>
-<html lang="pt-BR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#6f503d"><meta name="description" content="VIENER FIT — rotina, treinos e hábitos com equilíbrio.">
-<title>VIENER FIT</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
-</head><body><div class="app">
-<header><a class="brand" href="#"><b>V</b><span><strong>VIENER FIT</strong><small>DESENVOLVIDO POR VIENER</small></span></a><button id="install" hidden>＋ Instalar</button></header>
-<section class="hero"><div><small id="today"></small><h1>Um dia de cada vez<span>.</span></h1><p>Cuide de você, mantenha seus hábitos e respeite seu descanso.</p></div><div class="monogram">VF</div></section>
-<nav><button class="active" data-tab="inicio">Início</button><button data-tab="treinos">Treinos</button><button data-tab="habitos">Hábitos</button><button data-tab="rotina">Rotina</button></nav>
-<section class="view active" id="inicio"><div class="heading"><div><small>PAINEL DE HOJE</small><h2>Olá! 💛</h2></div><span id="date"></span></div>
-<div class="stats"><article><b id="habitCount">0/7</b><small>hábitos feitos</small></article><article><b id="workoutCount">0</b><small>atividades registradas</small></article></div>
-<article class="card"><small>SUGESTÃO DO DIA</small><h3 id="suggestion">Confira sua programação</h3><p id="suggestionText"></p><button class="primary" data-open="treinos">Ver programação →</button></article>
-<div class="heading"><div><small>SEU DIA</small><h2>Pequenos passos</h2></div><button class="link" data-open="habitos">Ver todos</button></div><div id="homeHabits" class="home-habits"></div>
-<blockquote>Consistência não é fazer tudo perfeitamente. É voltar com gentileza, sempre que precisar.</blockquote></section>
-<section class="view" id="treinos"><div class="heading"><div><small>MOVIMENTO COM EQUILÍBRIO</small><h2>Treinos</h2></div></div>
-<div class="notice"><b>Segurança:</b> como você está retomando, comece leve e aumente aos poucos. Não faça treino intenso todos os dias. Pare se sentir dor, tontura ou mal-estar. Para Muay Thai em casa, priorize técnica controlada, espaço livre e equipamento adequado.</div>
-<div id="week" class="week"></div>
-<div class="card exercise-card"><small>FORTALECIMENTO LEVE • QUINTA-FEIRA</small><h3>Série inicial em casa</h3>
-<p class="muted">Faça somente se estiver recuperada do Muay Thai. Descanse entre as séries e mantenha os movimentos confortáveis.</p>
-<ul>
-<li><b>Agachamento:</b> 2 séries de 8 a 10 repetições</li>
-<li><b>Flexão na parede ou com joelhos apoiados:</b> 2 séries de 5 a 6 repetições</li>
-<li><b>Prancha:</b> 2 séries de 10 a 15 segundos</li>
-<li><b>Bird dog:</b> 2 séries de 6 a 8 por lado</li>
-</ul>
-<p class="muted">Não é necessário repetir essa série todos os dias. Os músculos precisam de recuperação; se houver dor, tontura ou mal-estar, pare e descanse.</p>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5efe5">
+<title>VIENER FIT 2.0</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f5efe5;--surface:#fffaf3;--surface2:#eee2d2;--text:#493326;--muted:#8c7868;--accent:#a87950;--accent2:#d6b894;--line:#e6d8c7;--good:#64836b;--shadow:0 12px 35px #62442a12}
+[data-theme="dark"]{--bg:#211b18;--surface:#302722;--surface2:#40342d;--text:#f4e9dc;--muted:#c1ad9a;--accent:#d1a77d;--accent2:#77583f;--line:#514239;--good:#9cbd9f;--shadow:0 12px 35px #0004}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;transition:.2s}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1120px;margin:auto;min-height:100vh;padding:22px 22px 100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:15px;background:var(--text);color:var(--bg);display:grid;place-items:center;font-weight:800;letter-spacing:-1px}.brand h1{font-size:17px;letter-spacing:2px;margin:0}.brand small{color:var(--muted);letter-spacing:.7px}
+.header-actions{display:flex;gap:9px}.iconbtn,.secondary{background:var(--surface2);color:var(--text);border-radius:12px;padding:10px 13px}
+.hero{background:linear-gradient(120deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:25px;padding:26px;display:flex;justify-content:space-between;gap:18px;align-items:center;box-shadow:var(--shadow);margin-bottom:20px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;color:var(--muted);font-weight:700}.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:8px 0}.hero p{margin:0;color:var(--muted);max-width:540px}.hero-mark{font-size:64px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:var(--shadow);min-width:0}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-12{grid-column:span 12}
+.card h3{margin:0 0 13px;font-size:16px}.muted{color:var(--muted)}.stat{font-size:28px;font-weight:750;margin:4px 0}.statlabel{font-size:12px;color:var(--muted)}
+.pill{display:inline-flex;padding:5px 9px;border-radius:99px;background:var(--surface2);font-size:11px;color:var(--muted);font-weight:700}
+.btn{background:var(--text);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:700}.btn.alt{background:var(--accent);color:white}.btn.small{padding:8px 11px;font-size:13px}.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));gap:4px}
+.nav button{background:transparent;color:var(--muted);padding:8px 12px;border-radius:13px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;font-size:10px}.nav button b{font-size:18px;font-weight:500}.nav button.active{background:var(--surface2);color:var(--text);font-weight:800}
+.section{display:none}.section.active{display:block}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:6px 0 17px}.sectionhead h2{font-size:27px;margin:0}.sectionhead p{margin:4px 0 0;color:var(--muted)}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:10px 0 5px}input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;outline:none}textarea{min-height:85px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.formgrid .full{grid-column:1/-1}
+.list{display:flex;flex-direction:column;gap:9px}.item{padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:13px;display:flex;justify-content:space-between;gap:12px;align-items:center}.item strong{display:block}.item small{color:var(--muted)}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.progress{height:9px;background:var(--surface2);border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);border-radius:99px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tabs button{padding:8px 12px;border-radius:99px;background:var(--surface2);color:var(--muted);font-size:12px}.tabs button.active{background:var(--text);color:var(--bg)}
+.checkrow{display:flex;gap:9px;align-items:center}.checkrow input{width:auto;accent-color:var(--accent)}
+.timer{font-size:54px;font-weight:800;letter-spacing:2px;text-align:center;padding:14px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0 0}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);width:min(520px,calc(100% - 28px));padding:22px;box-shadow:var(--shadow)}dialog::backdrop{background:#140e0b99}
+@media(max-width:720px){.app{padding:16px 14px 100px}.hero{padding:20px}.hero-mark{font-size:45px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.nav{justify-content:space-around}.nav button{min-width:0;padding:7px 9px}.nav button span{font-size:9px}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.sectionhead{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="mark">VF</div><div><h1>VIENER FIT</h1><small>SEU RITMO. SUA EVOLUÇÃO.</small></div></div>
+ <div class="header-actions"><button class="iconbtn" id="themeBtn" title="Alternar tema">◐</button><button class="iconbtn" id="backupBtn" title="Exportar dados">↥</button></div>
+</header>
+
+<main>
+<section class="section active" id="home">
+ <div class="hero"><div><div class="eyebrow">Seu espaço de movimento</div><h2 id="greeting">Vamos cuidar da sua rotina?</h2><p>Um passo de cada vez. Registre seus treinos, acompanhe seus hábitos e celebre sua consistência.</p><div class="btnrow" style="margin-top:17px"><button class="btn" onclick="show('workouts')">＋ Registrar treino</button><button class="btn alt" onclick="show('muay')">🥊 Área Muay Thai</button></div></div><div class="hero-mark">✦</div></div>
+ <div class="grid">
+  <div class="card span-4"><div class="stat" id="weekCount">0</div><div class="statlabel">Treinos registrados nesta semana</div></div>
+  <div class="card span-4"><div class="stat" id="totalMinutes">0 min</div><div class="statlabel">Tempo total registrado</div></div>
+  <div class="card span-4"><div class="stat" id="habitCount">0/0</div><div class="statlabel">Hábitos concluídos hoje</div></div>
+  <div class="card span-7"><h3>Atividade recente</h3><div id="recent" class="list"></div></div>
+  <div class="card span-5"><h3>Hábitos de hoje</h3><div id="homeHabits" class="list"></div><button class="secondary" style="margin-top:12px" onclick="show('habits')">Gerenciar hábitos</button></div>
+ </div>
+</section>
+
+<section class="section" id="workouts">
+ <div class="sectionhead"><div><div class="eyebrow">Movimento e consistência</div><h2>Treinos</h2><p>Registre o que você fez e como se sentiu.</p></div></div>
+ <div class="grid">
+  <div class="card span-5"><h3>Novo registro</h3>
+   <form id="workoutForm">
+    <label>Nome do treino</label><input name="name" placeholder="Ex.: Fortalecimento em casa" required>
+    <div class="formgrid"><div><label>Modalidade</label><select name="type"><option>Fortalecimento</option><option>Cardio</option><option>Alongamento</option><option>Muay Thai</option><option>Outra atividade</option></select></div><div><label>Duração (minutos)</label><input name="duration" type="number" min="1" placeholder="30" required></div></div>
+    <label>Intensidade percebida</label><select name="intensity"><option>Leve</option><option selected>Moderada</option><option>Intensa</option></select>
+    <label>Como você se sentiu?</label><select name="feeling"><option>Bem</option><option>Com energia</option><option>Normal</option><option>Cansada</option><option>Precisei adaptar</option></select>
+    <label>Exercícios / observações</label><textarea name="notes" placeholder="O que praticou? Quer guardar alguma observação?"></textarea>
+    <button class="btn" style="margin-top:13px">Salvar treino</button>
+   </form>
+  </div>
+  <div class="card span-7"><h3>Histórico de treinos</h3><div id="workoutHistory" class="list"></div></div>
+ </div>
+</section>
+
+<section class="section" id="muay">
+ <div class="hero"><div><div class="eyebrow">Área exclusiva</div><h2>MUAY THAI 🥊</h2><p>Seu espaço para registrar sessões, organizar o que está estudando e acompanhar sua constância.</p></div><div class="hero-mark">🥊</div></div>
+ <div class="tabs" id="muayTabs"><button class="active" data-tab="mt-session">Sessões</button><button data-tab="mt-tech">Técnicas</button><button data-tab="mt-combos">Combinações</button><button data-tab="mt-diary">Diário</button><button data-tab="mt-timer">Cronômetro</button></div>
+ <div id="mt-session" class="mtpane"><div class="grid">
+  <div class="card span-5"><h3>Registrar sessão</h3><form id="mtForm"><label>Nome da sessão</label><input name="name" placeholder="Ex.: Treino técnico" required><div class="formgrid"><div><label>Duração (min)</label><input name="duration" type="number" min="1" required></div><div><label>Foco</label><select name="focus"><option>Técnica</option><option>Condicionamento</option><option>Movimentação</option><option>Revisão</option><option>Treino geral</option></select></div></div><label>Como foi a sessão?</label><select name="feeling"><option>Boa</option><option>Produtiva</option><option>Desafiadora</option><option>Leve</option></select><label>Anotações</label><textarea name="notes" placeholder="O que praticou e o que quer lembrar?"></textarea><button class="btn" style="margin-top:12px">Salvar sessão</button></form></div>
+  <div class="card span-7"><h3>Minhas sessões</h3><div id="mtHistory" class="list"></div></div>
+ </div></div>
+ <div id="mt-tech" class="mtpane" style="display:none"><div class="grid"><div class="card span-5"><h3>Adicionar técnica estudada</h3><form id="techForm"><label>Técnica</label><input name="name" placeholder="Nome da técnica" required><label>Categoria</label><select name="category"><option>Base e postura</option><option>Movimentação</option><option>Defesa</option><option>Golpes</option><option>Joelhadas e cotoveladas</option><option>Condicionamento</option><option>Outra</option></select><label>Observações</label><textarea name="notes" placeholder="Anotações da aula ou do estudo"></textarea><button class="btn" style="margin-top:12px">Adicionar</button></form></div><div class="card span-7"><h3>Biblioteca pessoal</h3><div id="techList" class="list"></div></div></div></div>
+ <div id="mt-combos" class="mtpane" style="display:none"><div class="grid"><div class="card span-5"><h3>Nova combinação estudada</h3><form id="comboForm"><label>Nome / referência</label><input name="name" placeholder="Ex.: Combinação A" required><label>Sequência em palavras</label><textarea name="sequence" placeholder="Descreva a sequência que aprendeu, para consultar depois." required></textarea><label>Observações</label><textarea name="notes"></textarea><button class="btn" style="margin-top:12px">Salvar combinação</button></form></div><div class="card span-7"><h3>Minhas anotações</h3><div id="comboList" class="list"></div></div></div></div>
+ <div id="mt-diary" class="mtpane" style="display:none"><div class="grid"><div class="card span-5"><h3>Diário de aprendizagem</h3><form id="diaryForm"><label>Título</label><input name="title" placeholder="O que aprendi hoje?" required><label>Data</label><input name="date" type="date" required><label>Aprendizados</label><textarea name="body" placeholder="O que aprendeu, o que deseja revisar e suas impressões." required></textarea><button class="btn" style="margin-top:12px">Guardar no diário</button></form></div><div class="card span-7"><h3>Entradas do diário</h3><div id="diaryList" class="list"></div></div></div></div>
+ <div id="mt-timer" class="mtpane" style="display:none"><div class="card" style="max-width:520px;margin:auto"><h3>Cronômetro de sessão</h3><div class="timer" id="timerDisplay">00:00</div><div class="btnrow" style="justify-content:center"><button class="btn" id="timerStart">Iniciar</button><button class="secondary" id="timerPause">Pausar</button><button class="secondary" id="timerReset">Zerar</button></div><p class="muted" style="text-align:center;font-size:12px">Use para acompanhar a duração da sua prática. Treine com orientação adequada e respeite seus limites.</p></div></div>
+</section>
+
+<section class="section" id="agenda"><div class="sectionhead"><div><div class="eyebrow">Planejamento</div><h2>Agenda</h2><p>Organize atividades e compromissos de treino.</p></div></div><div class="grid"><div class="card span-5"><h3>Adicionar atividade</h3><form id="agendaForm"><label>Atividade</label><input name="name" required placeholder="Ex.: Treino de fortalecimento"><label>Data</label><input name="date" type="date" required><label>Horário (opcional)</label><input name="time" type="time"><button class="btn" style="margin-top:12px">Adicionar à agenda</button></form></div><div class="card span-7"><h3>Programação</h3><div id="agendaList" class="list"></div></div></div></section>
+
+<section class="section" id="habits"><div class="sectionhead"><div><div class="eyebrow">Pequenos passos</div><h2>Hábitos</h2><p>Crie hábitos realistas e acompanhe o que conseguiu fazer hoje.</p></div></div><div class="grid"><div class="card span-5"><h3>Novo hábito</h3><form id="habitForm"><label>Nome do hábito</label><input name="name" required placeholder="Ex.: Fazer alongamento"><button class="btn" style="margin-top:12px">Adicionar hábito</button></form><div class="btnrow" style="margin-top:12px"><button class="secondary" id="defaultHabits">Adicionar sugestões</button></div></div><div class="card span-7"><h3>Hoje</h3><div id="habitList" class="list"></div></div></div></section>
+
+<section class="section" id="progress"><div class="sectionhead"><div><div class="eyebrow">Seu caminho</div><h2>Evolução</h2><p>Acompanhe sua consistência, sem transformar números em cobrança.</p></div></div><div class="grid"><div class="card span-4"><div class="stat" id="pTotal">0</div><div class="statlabel">Treinos registrados</div></div><div class="card span-4"><div class="stat" id="pMinutes">0</div><div class="statlabel">Minutos de atividade</div></div><div class="card span-4"><div class="stat" id="pMuay">0</div><div class="statlabel">Sessões de Muay Thai</div></div><div class="card span-12"><h3>Últimos 7 dias</h3><div id="weekBars" style="display:grid;grid-template-columns:repeat(7,1fr);gap:9px;align-items:end;height:150px"></div><div class="muted" style="font-size:11px;text-align:center;margin-top:8px">Quantidade de registros por dia</div></div></div></section>
+
+<section class="section" id="profile"><div class="sectionhead"><div><div class="eyebrow">Preferências</div><h2>Perfil e configurações</h2><p>Personalize seu espaço.</p></div></div><div class="grid"><div class="card span-6"><h3>Seu perfil</h3><label>Como quer ser chamada?</label><input id="profileName" placeholder="Seu nome"><button class="btn" id="saveProfile" style="margin-top:12px">Salvar nome</button></div><div class="card span-6"><h3>Aparência</h3><label>Tema</label><select id="themeSelect"><option value="system">Automático</option><option value="light">Claro</option><option value="dark">Escuro</option></select><p class="muted" style="font-size:12px">A preferência fica salva neste dispositivo.</p></div><div class="card span-12"><h3>Seus dados</h3><p class="muted">Os registros ficam armazenados neste navegador/dispositivo. Exporte uma cópia regularmente para não perder seus dados se limpar o navegador ou trocar de aparelho.</p><div class="btnrow"><button class="btn" id="exportData">Exportar backup</button><label class="secondary" style="margin:0;cursor:pointer">Importar backup <input id="importFile" type="file" accept="application/json" style="display:none"></label><button class="secondary" id="clearData">Apagar todos os dados</button></div></div></div></section>
+</main>
+<footer>VIENER FIT 2.0 · Desenvolvido por Viener</footer>
 </div>
-<div class="heading"><div><small>REGISTRO</small><h2>O que você fez?</h2></div></div>
-<div class="card form"><label>Atividade<select id="activity"><option>Muay Thai — técnica leve</option><option>Fortalecimento geral leve</option><option>Mobilidade / alongamento</option><option>Caminhada leve</option><option>Descanso</option></select></label><label>Observação (opcional)<input id="note" maxlength="120" placeholder="Como você se sentiu?"></label><button class="primary" id="save">Registrar atividade</button><p id="feedback" class="feedback"></p></div>
-<div class="heading"><div><small>HISTÓRICO</small><h2>Últimos registros</h2></div></div><div id="history"></div></section>
-<section class="view" id="habitos"><div class="heading"><div><small>CONSTÂNCIA SEM COBRANÇA</small><h2>Meus hábitos</h2></div></div><p class="muted">Marque o que fizer sentido hoje. Descanso e flexibilidade também fazem parte de uma rotina saudável.</p>
-<div class="card progress"><div><span>Progresso de hoje</span><b id="percent">0%</b></div><div class="track"><i id="bar"></i></div></div><div id="habitList" class="habit-list"></div><button class="secondary" id="reset">Desmarcar hábitos de hoje</button></section>
-<section class="view" id="rotina"><div class="heading"><div><small>SEU PLANEJAMENTO</small><h2>Rotina diária</h2></div></div><p class="muted">Uma sugestão flexível para as férias. Ajuste os horários conforme seus compromissos e energia.</p><div id="timeline"></div>
-<div class="card"><small>LEMBRETE DE DESCANSO</small><h3>Seu sono importa.</h3><p class="muted">Adolescentes geralmente precisam de 8 a 10 horas de sono por noite. Se acordar às 7h, tente antecipar a hora de dormir gradualmente.</p></div></section>
-<footer><b>VIENER FIT</b><span>feito para evoluir com equilíbrio ♡</span></footer></div><script src="app.js"></script></body></html>
+<nav class="nav">
+ <button class="active" data-page="home"><b>⌂</b><span>Início</span></button>
+ <button data-page="workouts"><b>✦</b><span>Treinos</span></button>
+ <button data-page="muay"><b>🥊</b><span>Muay Thai</span></button>
+ <button data-page="agenda"><b>▦</b><span>Agenda</span></button>
+ <button data-page="progress"><b>↗</b><span>Evolução</span></button>
+ <button data-page="profile"><b>○</b><span>Perfil</span></button>
+</nav>
+<script>
+const KEY='viener_fit_2_data';
+const blank=()=>({workouts:[],muay:[],techniques:[],combos:[],diary:[],agenda:[],habits:[],habitChecks:{},profile:{name:''},theme:'system'});
+let data=load(),timerSeconds=0,timerInterval=null;
+function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateKey(d=new Date()){return d.toISOString().slice(0,10)}
+function fmtDate(s){if(!s)return '';let [y,m,d]=s.split('-');return `${d}/${m}/${y}`}
+function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});render()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+function applyTheme(){let t=data.theme||'system';let dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';document.getElementById('themeSelect').value=t}
+document.getElementById('themeBtn').onclick=()=>{data.theme=(data.theme==='dark'?'light':'dark');save();applyTheme()};
+document.getElementById('themeSelect').onchange=e=>{data.theme=e.target.value;save();applyTheme()};
+document.getElementById('saveProfile').onclick=()=>{data.profile.name=document.getElementById('profileName').value.trim();save()};
+function addForm(id,fn){document.getElementById(id).addEventListener('submit',e=>{e.preventDefault();let obj=Object.fromEntries(new FormData(e.target).entries());fn(obj);e.target.reset();save()})}
+addForm('workoutForm',o=>data.workouts.unshift({...o,id:crypto.randomUUID(),date:dateKey(),created:new Date().toISOString(),duration:Number(o.duration)}));
+addForm('mtForm',o=>data.muay.unshift({...o,id:crypto.randomUUID(),date:dateKey(),created:new Date().toISOString(),duration:Number(o.duration)}));
+addForm('techForm',o=>data.techniques.unshift({...o,id:crypto.randomUUID()}));
+addForm('comboForm',o=>data.combos.unshift({...o,id:crypto.randomUUID()}));
+addForm('diaryForm',o=>data.diary.unshift({...o,id:crypto.randomUUID()}));
+addForm('agendaForm',o=>data.agenda.push({...o,id:crypto.randomUUID(),done:false}));
+addForm('habitForm',o=>data.habits.push({id:crypto.randomUUID(),name:o.name.trim()}));
+document.getElementById('diaryForm').date.value=dateKey();
+document.getElementById('defaultHabits').onclick=()=>{['Beber água','Alongar','Fazer uma pausa','Dormir em horário adequado'].forEach(n=>{if(!data.habits.some(h=>h.name.toLowerCase()===n.toLowerCase()))data.habits.push({id:crypto.randomUUID(),name:n})});save()};
+function del(arr,id){data[arr]=data[arr].filter(x=>x.id!==id);save()}
+function renderList(id,arr,formatter,arrName){let el=document.getElementById(id);el.innerHTML=arr.length?arr.map(x=>`<div class="item"><div>${formatter(x)}</div><button class="secondary" onclick="del('${arrName}','${x.id}')">×</button></div>`).join(''):'<div class="empty">Ainda não há registros por aqui.</div>'}
+function render(){
+ const all=[...data.workouts,...data.muay],today=dateKey(),now=new Date();let start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));start.setHours(0,0,0,0);
+ let week=all.filter(x=>new Date(x.created||x.date)>=start);document.getElementById('weekCount').textContent=week.length;
+ let mins=all.reduce((s,x)=>s+(Number(x.duration)||0),0);document.getElementById('totalMinutes').textContent=mins+' min';
+ let checked=(data.habitChecks[today]||[]).length;document.getElementById('habitCount').textContent=`${checked}/${data.habits.length}`;
+ document.getElementById('greeting').textContent=data.profile.name?`Vamos nessa, ${data.profile.name}?`:'Vamos cuidar da sua rotina?';
+ document.getElementById('profileName').value=data.profile.name||'';
+ renderList('recent',all.slice(0,4),x=>`<strong>${esc(x.name)}</strong><small>${fmtDate(x.date)} · ${x.duration} min · ${esc(x.type||'Muay Thai')}</small>`, 'workouts');
+ // Recent combined delete uses separate data collection; override action for recent below
+ document.getElementById('recent').innerHTML=all.slice(0,4).map(x=>`<div class="item"><div><strong>${esc(x.name)}</strong><small>${fmtDate(x.date)} · ${x.duration} min · ${x.type||'Muay Thai'}</small></div><span class="pill">${data.muay.includes(x)?'Muay Thai':'Treino'}</span></div>`).join('')||'<div class="empty">Seus registros aparecerão aqui.</div>';
+ renderList('workoutHistory',data.workouts,x=>`<strong>${esc(x.name)}</strong><small>${fmtDate(x.date)} · ${x.duration} min · ${esc(x.type)} · ${esc(x.intensity)}</small><small>${esc(x.feeling)} ${x.notes?'· '+esc(x.notes):''}</small>`,'workouts');
+ renderList('mtHistory',data.muay,x=>`<strong>${esc(x.name)}</strong><small>${fmtDate(x.date)} · ${x.duration} min · ${esc(x.focus)}</small><small>${esc(x.feeling)} ${x.notes?'· '+esc(x.notes):''}</small>`,'muay');
+ renderList('techList',data.techniques,x=>`<strong>${esc(x.name)}</strong><small>${esc(x.category)} ${x.notes?'· '+esc(x.notes):''}</small>`,'techniques');
+ renderList('comboList',data.combos,x=>`<strong>${esc(x.name)}</strong><small>${esc(x.sequence)}</small><small>${esc(x.notes)}</small>`,'combos');
+ renderList('diaryList',data.diary,x=>`<strong>${esc(x.title)}</strong><small>${fmtDate(x.date)}</small><small>${esc(x.body)}</small>`,'diary');
+ renderList('agendaList',data.agenda.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),x=>`<strong>${esc(x.name)}</strong><small>${fmtDate(x.date)} ${x.time||''}</small><label class="checkrow"><input type="checkbox" ${x.done?'checked':''} onchange="toggleAgenda('${x.id}',this.checked)"> Concluída</label>`,'agenda');
+ const habitsHtml=data.habits.map(h=>`<div class="item"><label class="checkrow" style="margin:0"><input type="checkbox" ${(data.habitChecks[today]||[]).includes(h.id)?'checked':''} onchange="toggleHabit('${h.id}',this.checked)"><strong>${esc(h.name)}</strong></label><button class="secondary" onclick="del('habits','${h.id}')">×</button></div>`).join('')||'<div class="empty">Adicione seus hábitos para começar.</div>';
+ document.getElementById('habitList').innerHTML=habitsHtml;document.getElementById('homeHabits').innerHTML=habitsHtml;
+ document.getElementById('pTotal').textContent=all.length;document.getElementById('pMinutes').textContent=mins;document.getElementById('pMuay').textContent=data.muay.length;
+ let bars='';for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=dateKey(d);let count=all.filter(x=>x.date===k).length;bars+=`<div style="display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;gap:7px"><small>${count}</small><div style="height:${Math.max(5,count*23)}px;width:100%;max-width:42px;background:var(--accent);border-radius:8px 8px 3px 3px"></div><small>${['D','S','T','Q','Q','S','S'][d.getDay()]}</small></div>`}document.getElementById('weekBars').innerHTML=bars;
+ applyTheme();
+}
+window.toggleHabit=(id,v)=>{let a=data.habitChecks[dateKey()]||[];data.habitChecks[dateKey()]=v?[...a,id]:a.filter(x=>x!==id);save()};
+window.toggleAgenda=(id,v)=>{let x=data.agenda.find(x=>x.id===id);if(x)x.done=v;save()};
+document.querySelectorAll('#muayTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#muayTabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.mtpane').forEach(x=>x.style.display=x.id===b.dataset.tab?'block':'none')});
+function timerDraw(){let m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+document.getElementById('timerStart').onclick=()=>{if(timerInterval)return;timerInterval=setInterval(()=>{timerSeconds++;timerDraw()},1000)};
+document.getElementById('timerPause').onclick=()=>{clearInterval(timerInterval);timerInterval=null};
+document.getElementById('timerReset').onclick=()=>{clearInterval(timerInterval);timerInterval=null;timerSeconds=0;timerDraw()};
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='viener-fit-backup.json';a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('backupBtn').onclick=exportData;document.getElementById('exportData').onclick=exportData;
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());data={...blank(),...obj};save();alert('Backup importado!')}catch(err){alert('Não foi possível importar esse arquivo.')}e.target.value=''};
+document.getElementById('clearData').onclick=()=>{if(confirm('Tem certeza? Isso apagará os dados salvos neste dispositivo. Exporte um backup antes.')){data=blank();save()}};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+applyTheme();render();
+</script>
+</body></html>
